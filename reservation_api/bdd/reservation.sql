@@ -1,3 +1,5 @@
+CREATE DATABASE IF NOT EXISTS reservation;
+USE reservation;
 
 CREATE TABLE IF NOT EXISTS reservations (
     id               INT AUTO_INCREMENT PRIMARY KEY,
