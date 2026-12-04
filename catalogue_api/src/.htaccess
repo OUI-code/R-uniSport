@@ -1,6 +1,4 @@
 RewriteEngine On
-# Transmet l'en-tête Authorization à PHP
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 # Les fichiers internes ne sont pas appelables directement
 RewriteRule ^(common|rules)\.php$ - [F]
 # Tout le reste passe par index.php (le "routeur")
