@@ -1,5 +1,5 @@
 <?php
-define('DB_HOST', getenv('reservation-db'));
+define('DB_HOST', getenv('DB_HOST'));
 const DB_PORT = '3306';
 define('DB_NAME', getenv('DB_NAME'));
 define('DB_USER', getenv('DB_USER'));
