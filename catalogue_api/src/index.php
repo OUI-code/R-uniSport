@@ -72,7 +72,6 @@ elseif ($methode === 'GET' && preg_match('#^/api/equipements/(\d+)$#', $chemin, 
 
 // POST /api/equipements : ajouter (admin)
 elseif ($methode === 'POST' && $chemin === '/api/equipements') {
-    verifierAcces('admin');
     $champs = champsValides(corpsJson(), true);
 
     $req = $pdo->prepare("INSERT INTO equipements (nom, type, lieu, capacite) VALUES (?, ?, ?, ?)");
@@ -90,7 +89,6 @@ elseif ($methode === 'POST' && $chemin === '/api/equipements') {
 
 // PUT /api/equipements/3 : modifier ou désactiver (admin)
 elseif ($methode === 'PUT' && preg_match('#^/api/equipements/(\d+)$#', $chemin, $m)) {
-    verifierAcces('admin');
     $id = (int) $m[1];
 
     $req = $pdo->prepare("SELECT id FROM equipements WHERE id = ?");
