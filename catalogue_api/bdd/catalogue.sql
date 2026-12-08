@@ -8,7 +8,7 @@ CREATE TABLE equipements (
     lieu VARCHAR(255),
     capacite INT,
     actif BOOLEAN NOT NULL DEFAULT TRUE
-);
+) CHARACTER SET utf8mb4;
 
 INSERT INTO equipements (nom, type, lieu, capacite) VALUES
     ('Salle Hoarau',           'Gymnase',      'Saint-Pierre', 300),
