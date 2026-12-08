@@ -1,6 +1,6 @@
 RewriteEngine On
 # Les fichiers internes ne sont pas appelables directement
-RewriteRule ^(common|rules)\.php$ - [F]
+RewriteRule ^(config|outils)\.php$ - [F]
 # Tout le reste passe par index.php (le "routeur")
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [QSA,L]
