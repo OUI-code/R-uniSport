@@ -30,36 +30,3 @@ function corpsJson() {
     return $donnees;
 }
 
-function verifierAcces(...$rolesAutorises) {
-
-    $role = $_SERVER['HTTP_X_ROLE'] ?? '';
-
-    // Aucun rôle envoyé : on ne sait pas qui c'est
-    if ($role === '') {
-        erreur(401, 'Authentification requise');
-    }
-
-    // Le rôle n'est pas dans la liste des rôles autorisés
-    if (!in_array($role, $rolesAutorises, true)) {
-        erreur(403, 'Droits insuffisants');
-    }
-
-    $id  = $_SERVER['HTTP_X_CLUB_ID'] ?? '';
-    $nom = trim($_SERVER['HTTP_X_CLUB_NOM'] ?? '');
-
-    // Pour un club, il faut un numéro valide et un nom
-    if ($role === 'club') {
-        if (!ctype_digit($id) || (int) $id < 1) {
-            erreur(400, 'X-Club-Id doit être un nombre supérieur à 0');
-        }
-        if ($nom === '' || mb_strlen($nom) > 100) {
-            erreur(400, 'X-Club-Nom : texte non vide, 100 caractères maximum');
-        }
-    }
-
-    return [
-        'id'       => (int) $id,
-        'nom_club' => $nom,
-        'role'     => $role,
-    ];
-}
