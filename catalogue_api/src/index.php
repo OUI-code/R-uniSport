@@ -19,7 +19,7 @@ function champsValides($donnees, $toutObligatoire) {
     foreach (['nom', 'type', 'lieu'] as $champ) {
         if (array_key_exists($champ, $donnees)) {
             $valeur = $donnees[$champ];
-            if (!is_string($valeur) || trim($valeur) === '' || mb_strlen($valeur) > 100) {
+            if (!is_string($valeur) || trim($valeur) === '' || mb_strlen($valeur) > 100) { //on verifie si, c'est un string, si la chaine est vide et si la longueur est de 100+
                 erreur(400, "$champ : texte non vide, 100 caractères maximum");
             }
             $propres[$champ] = trim($valeur);
