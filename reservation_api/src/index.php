@@ -41,7 +41,6 @@ $chemin = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
 // ----- POST /api/reservations : réserver (club) -----
 if ($methode === 'POST' && $chemin === '/api/reservations') {
-    $utilisateur = verifierAcces('club');
 
     $donnees = corpsJson();
     $equipementId = $donnees['equipement_id'] ?? null;
@@ -76,12 +75,10 @@ if ($methode === 'POST' && $chemin === '/api/reservations') {
 
     $req = $pdo->prepare("INSERT INTO reservations (equipement_id, club_id, club_nom, date_reservation, heure_debut, heure_fin)
                           VALUES (?, ?, ?, ?, ?, ?)");
-    $req->execute([$equipementId, $utilisateur['id'], $utilisateur['nom_club'], $date, $debut, $fin]);
+    $req->execute([$equipementId, $date, $debut, $fin]);
     reponse(201, [
         'id'            => (int) $pdo->lastInsertId(),
         'equipement_id' => $equipementId,
-        'club_id'       => $utilisateur['id'],
-        'club_nom'      => $utilisateur['nom_club'],
         'date'          => $date,
         'heure_debut'   => $debut,
         'heure_fin'     => $fin,
@@ -91,9 +88,26 @@ if ($methode === 'POST' && $chemin === '/api/reservations') {
 
 // ----- GET /api/reservations/mes : mes réservations (club) -----
 elseif ($methode === 'GET' && $chemin === '/api/reservations/mes') {
-    // RG6 : on filtre avec le numéro du club qui est DANS LE JETON (impossible de tricher)
+
+    // On lit le numéro du club dans l'adresse : /api/reservations/mes?club_id=2
+    $clubId = $_GET['club_id'] ?? '';
+
+    // Règle 1 : ça doit être du texte fait uniquement de chiffres
+    if (!is_string($clubId) || !ctype_digit($clubId)) {
+        erreur(400, 'club_id doit être un nombre');
+    }
+
+    // On le transforme en vrai nombre
+    $clubId = (int) $clubId;
+
+    // Règle 2 : ça doit être au moins 1
+    if ($clubId < 1) {
+        erreur(400, 'club_id doit être supérieur à 0');
+    }
+
+    // RG6 : on ne montre que les réservations de ce club
     $req = $pdo->prepare("SELECT " . COLONNES . " FROM reservations WHERE club_id = ? ORDER BY date_reservation, heure_debut");
-    $req->execute([$utilisateur['id']]);
+    $req->execute([$clubId]);
     reponse(200, $req->fetchAll());
 }
 
@@ -129,9 +143,19 @@ elseif ($methode === 'GET' && $chemin === '/api/reservations') {
 elseif ($methode === 'DELETE' && preg_match('#^/api/reservations/(\d+)$#', $chemin, $m)) {
     $id = (int) $m[1];
 
+    // On lit le numéro du club dans l'adresse : /api/reservations/3?club_id=2
+    $clubId = $_GET['club_id'] ?? '';
+    if (!is_string($clubId) || !ctype_digit($clubId)) {
+        erreur(400, 'club_id doit être un nombre');
+    }
+    $clubId = (int) $clubId;
+    if ($clubId < 1) {
+        erreur(400, 'club_id doit être supérieur à 0');
+    }
+
     // RG6 : on ne cherche que parmi les réservations de CE club
     $req = $pdo->prepare("SELECT " . COLONNES . " FROM reservations WHERE id = ? AND club_id = ?");
-    $req->execute([$id, $utilisateur['id']]);
+    $req->execute([$id, $clubId]);
     $reservation = $req->fetch();
     if ($reservation === false) {
         erreur(404, 'Réservation introuvable');
