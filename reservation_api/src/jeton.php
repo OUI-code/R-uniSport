@@ -8,7 +8,7 @@
 // ============================================================
 
 if (JWT_SECRET === false || JWT_SECRET === '') {
-    throw new RuntimeException('JWT_SECRET est vide : copiez .env.example en .env');
+    throw new RuntimeException('JWT_SECRET est vide : copiez .env.example en .env (laisse romain le faire)');
 }
 
 // Les jetons s'écrivent en "base64 pour adresses web" (sans les caractères + / =)
