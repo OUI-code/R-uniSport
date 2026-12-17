@@ -1,0 +1,6 @@
+RewriteEngine on 
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^(config|outils|jeton).php$ - [F]
+RewriteRule ^routes/ - [F]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
