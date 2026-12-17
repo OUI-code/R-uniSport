@@ -48,7 +48,7 @@ function e(string $valeur): string {
                 <span class="abstract-sport"><?= $item['type'] === 'Transport' ? '09' : ($item['type'] === 'Matériel' ? 'PRO' : 'RS') ?></span>
                 <span class="type-pill"><?= e($item['type']) ?></span><button class="favorite" aria-label="Ajouter aux favoris">♡</button>
               </div>
-              <div class="card-body"><span></span><h3><?= e($item['nom']) ?></h3><div class="card-facts"><span>⌖ <?= e($item['lieu']) ?></span><span>◎ <?= e($item['capacite']) ?></span></div><button class="card-action" data-book="<?= e($item['nom']) ?>" data-place="<?= e($item['lieu']) ?>">Voir les créneaux <span>›</span></button></div>
+              <div class="card-body"><span></span><h3><?= e($item['nom']) ?></h3><div class="card-facts"><span>⌖ <?= e($item['lieu']) ?></span><span>◎ <?= e($item['capacite']) ?></span></div><button class="card-action" data-id="<?= e($item['id']) ?>" data-book="<?= e($item['nom']) ?>" data-place="<?= e($item['lieu']) ?>">Voir les créneaux <span>›</span></button></div>
             </article>
             <?php endforeach; ?>
           </div>
@@ -64,7 +64,41 @@ function e(string $valeur): string {
   <footer><div class="brand footer-brand"><span class="brand-mark"><span>R</span></span><span class="brand-copy"><strong>Réuni<span>Sport</span></strong><small>La ligue en mouvement</small></span></div><p>© 2026 Ligue RéuniSport. Une plateforme au service des clubs.</p><div><a href="#">Confidentialité</a><a href="#">Mentions légales</a></div></footer>
 </div>
 <div class="modal-backdrop" id="modal" hidden>
-  <section class="booking-modal"><button class="modal-close" id="close">×</button><div id="form-view"><span class="section-kicker">NOUVELLE RÉSERVATION</span><h2 id="modal-title"></h2><p class="modal-location" id="modal-place"></p><div class="form-grid"><label><span>Date</span><input type="date" value="2026-12-13"></label><label><span>Heure de début</span><select><option>09:00</option><option>10:00</option></select></label><label><span>Heure de fin</span><select><option>12:00</option><option>13:00</option></select></label></div><div class="slot-note">✓<div><strong>Ce créneau est disponible</strong><span>Durée de la réservation : 3 heures</span></div></div><button class="confirm-button" id="confirm">Confirmer la réservation →</button></div><div class="success-view" id="success" hidden><span class="success-icon">✓</span><h2>Réservation confirmée</h2><p>Votre créneau a bien été ajouté à vos réservations.</p></div></section>
+  <section class="booking-modal"><button class="modal-close" id="close">×</button>
+    <div id="form-view"><span class="section-kicker">NOUVELLE RÉSERVATION</span>
+      <h2 id="modal-title"></h2>
+      <p class="modal-location" id="modal-place"></p>
+      <div class="form-grid"><label><span>Date</span></label><label><span>Heure de début</span><input type="time"
+            value="09:00" id="modal-start-time"></label><label><span>Heure de fin</span><input type="time" value="12:00"
+            id="modal-end-time"></label></div>
+      <div class="slot-note">✓<div><strong>Ce créneau est disponible</strong><span>Durée de la réservation : 3
+            heures</span></div>
+      </div><button class="confirm-button" id="confirm">Confirmer la réservation →</button>
+    </div>
+    <div class="success-view" id="success" hidden><span class="success-icon">✓</span>
+      <h2>Réservation confirmée</h2>
+      <p>Votre créneau a bien été ajouté à vos réservations.</p>
+    </div>
+  </section>
 </div>
+<script>
+  let equipementC
+document.querySelectorAll('.card-action').forEach((bouton) => {
+  bouton.addEventListener('click', () => {
+    document.getElementById('modal-title').textContent = bouton.dataset.book;
+    document.getElementById('modal-place').textContent = bouton.dataset.place;
+    document.getElementById('modal').hidden = false;
+  });
+
+});
+  bouton.addEventListener('click', (close) => {
+    document.getElementById('modal-title').textContent = bouton.dataset.book;
+    document.getElementById('modal-place').textContent = bouton.dataset.place;
+    document.getElementById('modal').hidden = true;
+  });
+  bouton.addEventListener('click', () => {
+    document.getElementById('modal').hidden = true;
+  });
+  </script>
 </body>
 </html>
