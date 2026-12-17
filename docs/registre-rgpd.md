@@ -83,20 +83,8 @@ Vérifier l'identité du demandeur de façon proportionnée, enregistrer la date
 
 Le projet ne comporte pas actuellement de fonctionnalité automatisée complète pour traiter ces demandes : elles doivent être prises en charge par une procédure organisationnelle sécurisée.
 
-## 8. Mesures et actions restant à mettre en place
 
-- [ ] Nommer formellement le responsable du traitement et renseigner son contact.
-- [ ] Déterminer et justifier la base légale de chaque traitement.
-- [ ] Fixer les durées de conservation des comptes, réservations et journaux.
-- [ ] Mettre en place une purge automatique ou une procédure documentée de suppression/anonymisation.
-- [ ] Rédiger et publier une notice d'information accessible depuis `login.php` et depuis l'application.
-- [ ] Définir une procédure de traitement des demandes de droits.
-- [ ] Vérifier les sauvegardes, les accès administrateurs, les sous-traitants et les lieux d'hébergement.
-- [ ] Documenter la gestion des violations de données et la procédure de notification.
-- [ ] Vérifier si une analyse d'impact (AIPD) est nécessaire ; elle n'est pas automatiquement obligatoire pour ce projet.
-- [ ] Faire valider le registre par le responsable du traitement / DPO, s'il existe.
-
-## 9. Références dans le code examiné
+## 8. Références dans le code examiné
 
 - `auth_api/bdd/auth_db.sql` : tables `compte` et `compteJournal`.
 - `auth_api/src/login.php` : vérification du mot de passe et journalisation.
